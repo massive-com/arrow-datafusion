@@ -104,8 +104,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           ref: ${{ github.event.inputs.pr_head_sha }} # otherwise use the event's commit, including the merge group
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -129,11 +128,10 @@ jobs:
           - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
             with:
               ref: ${{ github.event.inputs.pr_head_sha }} # otherwise use the event's commit, including the merge group
-              submodules: true
-              fetch-depth: 1
           # Don't use setup-builder to avoid configuring RUST_BACKTRACE which is expensive
           - name: Install protobuf compiler
             run: |
               apt-get update && apt-get install -y protobuf-compiler
+      - uses: ./.github/actions/submodule-update
       - name: Run sqllogictest
         run: cargo xtask ci step test sqlite
