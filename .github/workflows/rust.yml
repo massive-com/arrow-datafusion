@@ -444,9 +444,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -506,9 +504,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         run: rustup toolchain install stable
       - name: Rust Dependency Cache
@@ -547,9 +543,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -579,9 +573,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -650,9 +642,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - parallel:
           - name: Setup Rust toolchain
             uses: ./.github/actions/setup-builder
@@ -697,9 +687,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -721,9 +709,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -767,9 +753,7 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-macos-aarch64-builder
       - name: Run datafusion-ffi tests
@@ -826,9 +810,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -854,9 +836,7 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Install taplo
         uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91  # v2.87.31
         with:
@@ -875,9 +855,7 @@ jobs:
     steps:
       - uses: runs-on/action@17b59092eb37ebfdbb034460892887c09100eaa3  # v2.5.0
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: ./.github/actions/submodule-update
       - name: Setup Rust toolchain
         uses: ./.github/actions/setup-builder
         with:
@@ -904,10 +882,8 @@ jobs:
       image: amd64/rust
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: true
-          fetch-depth: 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: ./.github/actions/submodule-update
 
       - parallel:
           - name: Mark repository as safe for git
