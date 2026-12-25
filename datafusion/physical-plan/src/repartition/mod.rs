@@ -1943,6 +1943,10 @@ impl ExecutionPlan for RepartitionExec {
         }
     }
 
+    fn only_changes_distribution(&self) -> bool {
+        true
+    }
+
     fn cardinality_effect(&self) -> CardinalityEffect {
         CardinalityEffect::Equal
     }
